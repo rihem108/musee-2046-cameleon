@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PLAIN } from './Niveau4.jsx'
 
 // Valeurs recopiées des textes de velo.json
 const GEOMETRY = [
@@ -27,19 +28,19 @@ export function LotPicker({ sku, lots, setLots }) {
   )
 }
 
-export function Resistance({ data, model }) {
+export function Resistance({ data, model, expert }) {
   return (
     <section className="panel">
-      <h2>Faites pour durer</h2>
+      <h2>{expert ? 'Construction et résistance' : 'Faites pour durer'}</h2>
       <div className="cards">
         {data.productBenefits.map((b) => (
           <article key={b.productBenefitId}>
             <h3>{b.productBenefitLabel}</h3>
-            <p>{b.productBenefitValue}</p>
+            <p>{expert ? b.productBenefitValue : PLAIN[b.productBenefitLabel] ?? b.productBenefitValue}</p>
           </article>
         ))}
       </div>
-      <details>
+      <details key={String(expert)} open={expert}>
         <summary>Matière et tests en laboratoire</summary>
         <p>{model.composition}</p>
         <p>{data.labTests}</p>
@@ -48,15 +49,16 @@ export function Resistance({ data, model }) {
   )
 }
 
-export function BikeLab({ data, size }) {
+export function BikeLab({ data, size, expert }) {
   const [tab, setTab] = useState('Géométrie')
+  const columns = expert ? 6 : 2
 
   return (
     <section className="panel">
-      <h2>L'atelier du cycliste</h2>
+      <h2>{expert ? 'Fiche technique' : 'Bien choisir, bien entretenir'}</h2>
       <div className="row">
         {['Géométrie', 'Composants', 'Atelier'].map((t) => (
-          <button key={t} className="size" aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>
+          <button key={t} className="size" aria-pressed={t === tab} onClick={() => setTab(t)}>{!expert && t === 'Géométrie' ? 'Les tailles' : !expert && t === 'Composants' ? 'Ce que ça change' : t}</button>
         ))}
       </div>
 
@@ -66,14 +68,14 @@ export function BikeLab({ data, size }) {
             <caption>Dimensions par taille. Taille choisie : {size}</caption>
             <thead>
               <tr>
-                {['Taille', 'Votre hauteur', 'Cintre', 'Potence', 'Manivelle', 'Poids'].map((h) => <th key={h} scope="col">{h}</th>)}
+                {['Taille', 'Votre hauteur', 'Cintre', 'Potence', 'Manivelle', 'Poids'].slice(0, columns).map((h) => <th key={h} scope="col">{h}</th>)}
               </tr>
             </thead>
             <tbody>
               {GEOMETRY.map((row) => (
                 <tr key={row[0]} className={row[0] === size ? 'selected' : ''}>
                   <th scope="row">{row[0]}</th>
-                  {row.slice(1).map((v, i) => <td key={i}>{v}</td>)}
+                  {row.slice(1, columns).map((v, i) => <td key={i}>{v}</td>)}
                 </tr>
               ))}
             </tbody>
@@ -82,7 +84,13 @@ export function BikeLab({ data, size }) {
         </div>
       )}
 
-      {tab === 'Composants' && data.functionalities.map((f) => (
+      {tab === 'Composants' && !expert && (
+        <ul>
+          {data.productBenefits.map((b) => <li key={b.productBenefitId}>{PLAIN[b.productBenefitLabel] ?? b.productBenefitValue}</li>)}
+        </ul>
+      )}
+
+      {tab === 'Composants' && expert && data.functionalities.map((f) => (
         <details key={f.functionalityTitle}>
           <summary>{f.functionalityTitle}</summary>
           <p>{f.functionalityValue}</p>

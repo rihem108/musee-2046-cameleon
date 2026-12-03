@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 // Moteur à règles (pas de LLM) : le profil choisit le texte et l'ordre des contenus
-const PLAIN = {
+export const PLAIN = {
   'nombre de vitesses': 'Beaucoup de vitesses : tu montes les côtes plus facilement.',
   'puissance de freinage': 'Tu peux t’arrêter de façon sûre, même quand le chemin descend.',
   rendement: 'Ton effort sert à avancer.',
@@ -45,8 +45,7 @@ function Choice({ label, options, value, onChange }) {
   )
 }
 
-export function Advisor({ data, model, bike }) {
-  const [level, setLevel] = useState('Débutant')
+export function Advisor({ data, model, bike, level }) {
   const [topic, setTopic] = useState('Confort')
 
   const score = (r) => (r.topic === topic ? 2 : 0) + (r.level === level ? 1 : 0)
@@ -56,7 +55,6 @@ export function Advisor({ data, model, bike }) {
     <section className="panel">
       <h2>Une fiche à ton niveau</h2>
       <div className="cards">
-        <Choice label="Ton niveau" options={['Débutant', 'Expert']} value={level} onChange={setLevel} />
         <Choice label="Ta priorité" options={['Confort', 'Performance', 'Durabilité']} value={topic} onChange={setTopic} />
       </div>
 
