@@ -166,3 +166,43 @@ html { scroll-behavior: smooth; }
 .profile .ghost { margin: 0; }
 .hero .lead { font-size: 1.2rem; }
 #pourtoi { scroll-margin-top: 4rem; }
+
+/* musée : temps, passeport, panier */
+.time input[type='range'] { display: block; width: 100%; margin: .8rem 0; padding: 0; border: 0; accent-color: #161a22; }
+.year { font-size: clamp(3rem, 10vw, 6rem); font-weight: 800; margin: 0; line-height: 1; animation: arrive .4s ease-out; }
+@keyframes arrive { from { opacity: 0; transform: scale(1.3); filter: blur(8px); } }
+.stamps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.stamps li { width: 8.5rem; height: 8.5rem; border-radius: 50%; border: 3px dashed #8b93a3; display: grid; place-content: center; text-align: center; padding: .8rem; font-weight: 600; }
+.stamps li.done { border: 4px double #161a22; background: var(--accent); color: var(--on-accent); transform: rotate(-8deg); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+footer { text-align: center; padding: 2rem 1rem; font-size: .9rem; }
+.toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: .8rem; white-space: nowrap; background: #161a22; color: #fff; padding: .8rem 1.2rem; border-radius: 999px; }
+.confetti { font-size: 1.6rem; animation: pop .6s ease-out; }
+@keyframes pop { from { transform: scale(0) rotate(-90deg); } 60% { transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .year, .confetti { animation: none; } }
+.fun > div.room { max-width: 880px; }
+/* moins de vide autour du velo */
+.hero > img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  max-height: 65vh;
+}
+.strip img {
+  flex-basis: min(300px, 75%);
+}
+/* rangee de photos du velo : taille fixe */
+.strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  margin-top: 2rem;
+}
+.strip img {
+  flex: 0 0 260px;
+  width: 260px;
+  height: 260px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+}

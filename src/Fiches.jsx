@@ -93,8 +93,8 @@ export function BikePage({ room, model, sku, setSize, onModel, onListen, level }
     geometrie: <BikeLab data={data} size={sku.size} expert={expert} />,
     story: <Story room={room} onListen={onListen} />,
     photos: (
-      <div className="strip" tabIndex={0} role="group" aria-label="Photos du vélo">
-        {images.slice(1).map((img, i) => <img key={img.url} src={img.url} alt={`Détail ${i + 1} du vélo`} />)}
+      <div className="strip" style={{ display: 'flex', alignItems: 'flex-start', gap: 12, overflowX: 'auto' }} tabIndex={0} role="group" aria-label="Photos du vélo">
+        {images.slice(1).map((img, i) => <img key={img.url} src={img.url} alt={`Détail ${i + 1} du vélo`} width="260" height="260" style={{ flex: '0 0 260px', width: 260, height: 260, objectFit: 'contain' }} />)}
       </div>
     ),
     terrain: <Terrain />,

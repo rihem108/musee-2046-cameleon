@@ -3,6 +3,7 @@ import socks from './data/chaussettes.json'
 import bike from './data/velo.json'
 import { SimpleView } from './Niveau3.jsx'
 import { SockPage, BikePage } from './Fiches.jsx'
+import { TimeMachine, Passport } from './Musee.jsx'
 
 const rooms = [
   {
@@ -68,6 +69,15 @@ export default function App() {
   const [spaced, setSpaced] = useState(false)
   const [slow, setSlow] = useState(false)
   const [level, setLevel] = useState('Débutant')
+  const [visited, setVisited] = useState([0])
+  const [triedExpert, setTriedExpert] = useState(false)
+  const [added, setAdded] = useState(false)
+  const [toast, setToast] = useState(false)
+
+  const openRoom = (i) => { setIndex(i); setToast(false); if (!visited.includes(i)) setVisited([...visited, i]) }
+  const onCart = (e) => {
+    if (e.target.closest('.cta')) { setAdded(true); setToast(true) }
+  }
 
   useEffect(() => {
     document.documentElement.classList.toggle('spaced', spaced)
@@ -79,13 +89,13 @@ export default function App() {
   }, [big])
 
   return (
-    <div className={`museum ${rooms[index].theme} ${contrast ? 'contrast' : ''}`}>
+    <div onClick={onCart} className={`museum ${rooms[index].theme} ${contrast ? 'contrast' : ''}`}>
       <a className="skip" href="#contenu">Aller au contenu</a>
       <nav className="topbar" aria-label="Salles et accessibilité">
         <strong>Musée 2046, salle du Sport</strong>
         <div className="tabs">
           {rooms.map((r, i) => (
-            <button key={r.nav} aria-pressed={i === index} onClick={() => setIndex(i)}>{r.nav}</button>
+            <button key={r.nav} aria-pressed={i === index} onClick={() => openRoom(i)}>{r.nav}</button>
           ))}
         </div>
         <div>
@@ -100,11 +110,35 @@ export default function App() {
         <div className="profile" role="group" aria-label="Ton niveau">
           <span>Adapter la page à mon niveau :</span>
           {['Débutant', 'Expert'].map((l) => (
-            <button key={l} className="ghost" aria-pressed={l === level} onClick={() => setLevel(l)}>{l}</button>
+            <button key={l} className="ghost" aria-pressed={l === level} onClick={() => { setLevel(l); if (l === 'Expert') setTriedExpert(true) }}>{l}</button>
           ))}
         </div>
       )}
       <Exhibit key={index} room={rooms[index]} simple={simple} level={level} />
+
+      {!simple && (
+        <div className="room">
+          <TimeMachine key={index} theme={rooms[index].theme} />
+          <Passport stamps={[
+            ['Salle chaussettes', visited.includes(0)],
+            ['Salle vélo', visited.includes(1)],
+            ['Regard d’expert', triedExpert],
+            ['Premier panier', added],
+          ]} />
+        </div>
+      )}
+
+      <footer>Prototype étudiant, Nuit de l’Info 2026. Site non officiel de Decathlon.</footer>
+
+      <div role="status">
+        {toast && (
+          <div className="toast">
+            <span className="confetti" aria-hidden="true">🎉</span>
+            Ajouté au panier (démo)
+            <button className="size" onClick={() => setToast(false)}>Fermer</button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
